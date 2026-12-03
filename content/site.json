@@ -1,0 +1,38 @@
+{
+  "siteName": "THE CON",
+  "tagline": "Follow the Money. Expose the Spin.",
+  "description": "Independent investigative journalism, multimedia dispatches, documentary video, and audio reporting.",
+  "siteUrl": "https://the-con-news.netlify.app",
+  "accentLabel": "INDEPENDENT INVESTIGATIVE DESK",
+  "breakingEnabled": true,
+  "breakingLabel": "BREAKING DISPATCH",
+  "breakingItems": [
+    {
+      "text": "LEAKED SHELL LEDGERS: Inside the $4.2B offshore network reshaping coastal real estate",
+      "url": "/story/the-shadow-ledger/"
+    },
+    {
+      "text": "NEW AUDIO SERIES: Listen to Episode 1 of The Blackout Grid Tapes",
+      "url": "/story/blackout-grid-tapes/"
+    },
+    {
+      "text": "WATCH: Forensic breakdown of synthetic courtroom footage",
+      "url": "/story/synthetic-witness/"
+    }
+  ],
+  "navLinks": [
+    { "label": "Home", "href": "/", "id": "home" },
+    { "label": "Stories", "href": "/stories/", "id": "stories" },
+    { "label": "Watch & Listen", "href": "/watch-listen/", "id": "media" },
+    { "label": "About", "href": "/about/", "id": "about" },
+    { "label": "Contact / Tips", "href": "/contact/", "id": "contact" }
+  ],
+  "social": {
+    "twitter": "https://x.com/theconnews",
+    "youtube": "https://youtube.com/@theconnews",
+    "instagram": "https://instagram.com/theconnews",
+    "rss": "/rss.xml"
+  },
+  "footerNote": "The Con is an independent multimedia newsroom. Reader-supported, ad-free, and accountable only to the record.",
+  "copyright": "© 2026 THE CON MEDIA. All rights reserved."
+}
