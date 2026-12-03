@@ -1,0 +1,215 @@
+# ==============================================================================
+# THE CON — CMS Configuration (Sveltia CMS / Decap CMS compatible)
+# Runs 100% FREE on Netlify + GitHub!
+#
+# SETUP BEFORE DEPLOYING TO NETLIFY:
+# 1. Push this project to a GitHub repository (e.g. your-username/the-con).
+# 2. Replace "YOUR_GITHUB_USERNAME/the-con" below with your real GitHub repo.
+# 3. Connect that repo in Netlify (free Starter plan).
+# 4. Visit https://your-site.netlify.app/admin/ and log in with GitHub!
+#    (Or click "Work with Local Repository" right from Chrome/Edge!)
+# ==============================================================================
+
+backend:
+  name: github
+  repo: craigcogdell2020-max/the-con
+  branch: main
+
+site_url: https://the-con-news.netlify.app
+display_url: https://the-con-news.netlify.app
+
+# All uploaded images, video clips, and audio files go into public/uploads
+# and are served publicly at /uploads/<filename>
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  # ----------------------------------------------------------------------------
+  # 1. STORIES (News Articles + Images + Video + Audio)
+  # ----------------------------------------------------------------------------
+  - name: "stories"
+    label: "Stories & Dispatches"
+    label_singular: "Story"
+    folder: "content/stories"
+    create: true
+    delete: true
+    extension: "json"
+    format: "json"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} — {{title}} [{{category}}]"
+    sortable_fields: ["date", "title", "category"]
+    fields:
+      - { label: "Headline / Title", name: "title", widget: "string" }
+      - { label: "URL Slug (lowercase, hyphens)", name: "slug", widget: "string", hint: "Example: the-shadow-ledger -> /story/the-shadow-ledger/" }
+      - { label: "Summary / Dek", name: "dek", widget: "text" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options: ["Investigations", "Follow the Money", "Tech & Power", "Audio Docs", "Media Forensics", "Culture", "Opinion"]
+        default: "Investigations"
+      - { label: "Author Name", name: "author", widget: "string", default: "The Con Desk" }
+      - { label: "Author Role", name: "authorRole", widget: "string", required: false, default: "Investigative Reporter" }
+      - { label: "Publish Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Estimated Read Time", name: "readTime", widget: "string", required: false, default: "6 min read" }
+      - { label: "Featured on Home Hero", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Mark as Breaking", name: "breaking", widget: "boolean", default: false, required: false }
+
+      # Cover Image
+      - { label: "Cover Image", name: "coverImage", widget: "image", required: false }
+      - { label: "Cover Image Caption", name: "coverCaption", widget: "string", required: false }
+
+      # Video Attachments (Upload OR Embed URL)
+      - { label: "Video Title (Optional)", name: "videoTitle", widget: "string", required: false }
+      - { label: "Video Embed URL (YouTube, Vimeo, or direct MP4 URL)", name: "videoUrl", widget: "string", required: false, hint: "Best for longer videos so you stay well within free Netlify bandwidth limits." }
+      - { label: "Or Upload Video File (.mp4 / .webm)", name: "videoFile", widget: "file", required: false }
+      - { label: "Video Caption", name: "videoCaption", widget: "string", required: false }
+
+      # Audio Attachments (Upload OR External URL)
+      - { label: "Audio Title (Optional)", name: "audioTitle", widget: "string", required: false }
+      - { label: "Upload Audio File (.mp3 / .wav / .m4a)", name: "audioFile", widget: "file", required: false }
+      - { label: "Or External Audio URL (.mp3 / .wav)", name: "audioUrl", widget: "string", required: false }
+      - { label: "Audio Duration (e.g. 12:45)", name: "audioDuration", widget: "string", required: false }
+
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - { label: "Story Body (Markdown)", name: "body", widget: "markdown" }
+
+  # ----------------------------------------------------------------------------
+  # 2. ALL 5 WEBSITE PAGES
+  # ----------------------------------------------------------------------------
+  - name: "pages"
+    label: "Website Pages (All 5 Pages)"
+    files:
+      - label: "Page 1: Home"
+        name: "home"
+        file: "content/pages/home.json"
+        fields:
+          - { label: "Page Title", name: "pageTitle", widget: "string" }
+          - { label: "SEO Title", name: "seoTitle", widget: "string" }
+          - { label: "SEO Description", name: "seoDescription", widget: "text" }
+          - { label: "Hero Kicker Label", name: "heroKicker", widget: "string" }
+          - { label: "Lead Story Slug (matches a story slug)", name: "featuredSlug", widget: "string" }
+          - { label: "Latest Section Heading", name: "latestHeading", widget: "string" }
+          - { label: "Latest Section Subheading", name: "latestSubheading", widget: "text" }
+          - { label: "Media Spotlight Heading", name: "mediaSpotlightHeading", widget: "string" }
+          - { label: "Media Spotlight Subheading", name: "mediaSpotlightSubheading", widget: "text" }
+          - { label: "Tip Banner Kicker", name: "tipBannerKicker", widget: "string" }
+          - { label: "Tip Banner Title", name: "tipBannerTitle", widget: "string" }
+          - { label: "Tip Banner Text", name: "tipBannerText", widget: "text" }
+          - { label: "Tip Banner Button Text", name: "tipBannerButtonText", widget: "string" }
+          - { label: "Tip Banner Button URL", name: "tipBannerButtonUrl", widget: "string" }
+
+      - label: "Page 2: Stories Archive"
+        name: "stories"
+        file: "content/pages/stories.json"
+        fields:
+          - { label: "Page Title", name: "pageTitle", widget: "string" }
+          - { label: "SEO Title", name: "seoTitle", widget: "string" }
+          - { label: "SEO Description", name: "seoDescription", widget: "text" }
+          - { label: "Eyebrow Label", name: "eyebrow", widget: "string" }
+          - { label: "Headline", name: "headline", widget: "string" }
+          - { label: "Intro Copy", name: "intro", widget: "text" }
+          - { label: "Filter Categories", name: "categories", widget: "list" }
+
+      - label: "Page 3: Watch & Listen"
+        name: "media"
+        file: "content/pages/media.json"
+        fields:
+          - { label: "Page Title", name: "pageTitle", widget: "string" }
+          - { label: "SEO Title", name: "seoTitle", widget: "string" }
+          - { label: "SEO Description", name: "seoDescription", widget: "text" }
+          - { label: "Eyebrow Label", name: "eyebrow", widget: "string" }
+          - { label: "Headline", name: "headline", widget: "string" }
+          - { label: "Intro Copy", name: "intro", widget: "text" }
+          - { label: "Video Section Title", name: "videoSectionTitle", widget: "string" }
+          - { label: "Video Section Subtitle", name: "videoSectionSubtitle", widget: "text" }
+          - { label: "Audio Section Title", name: "audioSectionTitle", widget: "string" }
+          - { label: "Audio Section Subtitle", name: "audioSectionSubtitle", widget: "text" }
+
+      - label: "Page 4: About"
+        name: "about"
+        file: "content/pages/about.json"
+        fields:
+          - { label: "Page Title", name: "pageTitle", widget: "string" }
+          - { label: "SEO Title", name: "seoTitle", widget: "string" }
+          - { label: "SEO Description", name: "seoDescription", widget: "text" }
+          - { label: "Eyebrow Label", name: "eyebrow", widget: "string" }
+          - { label: "Headline", name: "headline", widget: "string" }
+          - { label: "Lead Paragraph", name: "lead", widget: "text" }
+          - { label: "Mission Title", name: "missionTitle", widget: "string" }
+          - { label: "Mission Body (Markdown)", name: "missionBody", widget: "markdown" }
+          - label: "Key Stats"
+            name: "stats"
+            widget: "list"
+            fields:
+              - { label: "Value", name: "value", widget: "string" }
+              - { label: "Label", name: "label", widget: "string" }
+          - label: "Editorial Principles"
+            name: "principles"
+            widget: "list"
+            fields:
+              - { label: "Code", name: "code", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+          - { label: "Team Section Title", name: "teamTitle", widget: "string" }
+          - label: "Newsroom Team"
+            name: "team"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Role", name: "role", widget: "string" }
+              - { label: "Initials", name: "initials", widget: "string" }
+              - { label: "Bio", name: "bio", widget: "text" }
+
+      - label: "Page 5: Contact / Tips"
+        name: "contact"
+        file: "content/pages/contact.json"
+        fields:
+          - { label: "Page Title", name: "pageTitle", widget: "string" }
+          - { label: "SEO Title", name: "seoTitle", widget: "string" }
+          - { label: "SEO Description", name: "seoDescription", widget: "text" }
+          - { label: "Eyebrow Label", name: "eyebrow", widget: "string" }
+          - { label: "Headline", name: "headline", widget: "string" }
+          - { label: "Intro Copy", name: "intro", widget: "text" }
+          - { label: "Form Title", name: "formTitle", widget: "string" }
+          - { label: "Form Disclaimer", name: "formDisclaimer", widget: "text" }
+          - label: "Newsroom Desks"
+            name: "desks"
+            widget: "list"
+            fields:
+              - { label: "Desk Title", name: "title", widget: "string" }
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Note", name: "note", widget: "text" }
+          - { label: "PGP Title", name: "pgpTitle", widget: "string" }
+          - { label: "PGP Fingerprint", name: "pgpKey", widget: "string" }
+          - label: "Source FAQs"
+            name: "faqs"
+            widget: "list"
+            fields:
+              - { label: "Question", name: "q", widget: "string" }
+              - { label: "Answer", name: "a", widget: "text" }
+
+  # ----------------------------------------------------------------------------
+  # 3. GLOBAL SITE SETTINGS & BREAKING TICKER
+  # ----------------------------------------------------------------------------
+  - name: "settings"
+    label: "Site Settings & Breaking Ticker"
+    files:
+      - label: "Global Site Config"
+        name: "site"
+        file: "content/site.json"
+        fields:
+          - { label: "Site Name", name: "siteName", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Site Description", name: "description", widget: "text" }
+          - { label: "Live Site URL (for share links & RSS)", name: "siteUrl", widget: "string" }
+          - { label: "Header Accent Label", name: "accentLabel", widget: "string" }
+          - { label: "Show Breaking News Ticker", name: "breakingEnabled", widget: "boolean", default: true }
+          - { label: "Breaking Ticker Badge", name: "breakingLabel", widget: "string" }
+          - label: "Breaking Ticker Items"
+            name: "breakingItems"
+            widget: "list"
+            fields:
+              - { label: "Headline", name: "text", widget: "string" }
+              - { label: "URL", name: "url", widget: "string" }
+          - { label: "Footer Note", name: "footerNote", widget: "text" }
+          - { label: "Copyright Line", name: "copyright", widget: "string" }
