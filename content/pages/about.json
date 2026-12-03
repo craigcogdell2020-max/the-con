@@ -1,0 +1,65 @@
+{
+  "pageTitle": "About",
+  "seoTitle": "About the Newsroom — THE CON",
+  "seoDescription": "Learn about The Con's editorial mission, verification standards, and independent investigative team.",
+  "eyebrow": "ABOUT THE CON",
+  "headline": "Built to Interrogate Power, Not Echo It.",
+  "lead": "The Con is an independent multimedia newsroom dedicated to slow, forensic, high-impact journalism—pairing sharp narrative writing with documentary video, original audio, and verifiable primary documents.",
+  "missionTitle": "Why We Exist",
+  "missionBody": "Modern news cycles reward speed over scrutiny. By the time a headline goes viral, the mechanism behind the story—the shell company, the amended clause, the buried audio—has already slipped out of view.\n\nThe Con operates differently. Every story we publish combines investigative reporting with multimedia evidence: high-resolution visuals, field video, and annotated audio so readers can inspect the record for themselves.",
+  "principles": [
+    {
+      "code": "01",
+      "title": "Primary Evidence First",
+      "text": "Every major claim links back to records, recordings, public filings, or corroborated witness testimony."
+    },
+    {
+      "code": "02",
+      "title": "Zero Corporate Gatekeepers",
+      "text": "We accept no undisclosed sponsors, dark-money underwriters, or advertorials disguised as journalism."
+    },
+    {
+      "code": "03",
+      "title": "Multimedia as Verification",
+      "text": "Video and audio are not decorative extras—they let our audience hear the tone, see the scene, and judge the facts."
+    },
+    {
+      "code": "04",
+      "title": "Right of Reply & Corrections",
+      "text": "Subjects of our investigations receive clear opportunity to respond before publication, and corrections are logged transparently."
+    }
+  ],
+  "teamTitle": "The Newsroom Desk",
+  "team": [
+    {
+      "name": "Maren Vance",
+      "role": "Editor-in-Chief & Financial Desk",
+      "bio": "Former cross-border financial investigator covering offshore registries, municipal debt, and real estate syndicates.",
+      "initials": "MV"
+    },
+    {
+      "name": "Devon Okafor",
+      "role": "Head of Audio & Field Production",
+      "bio": "Documentary sound designer and investigative producer behind The Blackout Grid Tapes and weekly audio briefings.",
+      "initials": "DO"
+    },
+    {
+      "name": "Sora Lindqvist",
+      "role": "Visual Forensics & Video Lead",
+      "bio": "Specializes in OSINT verification, satellite imagery analysis, and synthetic media authentication.",
+      "initials": "SL"
+    },
+    {
+      "name": "Tomasz Kowalski",
+      "role": "Tech & Surveillance Reporter",
+      "bio": "Tracks commercial spyware, algorithmic contracting, and government procurement trails.",
+      "initials": "TK"
+    }
+  ],
+  "stats": [
+    { "value": "100%", "label": "Independent Editorial Control" },
+    { "value": "42+", "label": "Public Records Releases" },
+    { "value": "3 Formats", "label": "Print, Video & Audio Built-In" },
+    { "value": "0", "label": "Paywalls on Core Dispatches" }
+  ]
+}

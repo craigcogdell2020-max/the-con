@@ -1,0 +1,43 @@
+{
+  "pageTitle": "Contact / Tips",
+  "seoTitle": "Contact & Confidential Tips — THE CON",
+  "seoDescription": "Reach the editors at The Con, submit a confidential story tip, or request press inquiries.",
+  "eyebrow": "TIPS & CORRESPONDENCE",
+  "headline": "Talk to the Desk.",
+  "intro": "Have a tip, leaked document, correction, or media inquiry? Use the form below to reach our editors directly. Forms submitted on Netlify are routed straight to your private Netlify dashboard with built-in spam filtering.",
+  "formTitle": "Send a Message or Story Tip",
+  "formDisclaimer": "Do not send sensitive files from a work computer or corporate network. For high-risk leaks, request an encrypted drop channel first.",
+  "desks": [
+    {
+      "title": "Investigative Tips Desk",
+      "email": "tips@thecon.news",
+      "note": "Story leads, whistleblower outreach, and document verification."
+    },
+    {
+      "title": "Editorial & Corrections",
+      "email": "editors@thecon.news",
+      "note": "Factual clarifications, right-of-reply statements, and syndication."
+    },
+    {
+      "title": "Audio & Video Licensing",
+      "email": "media@thecon.news",
+      "note": "Documentary screenings, podcast bookings, and press credentials."
+    }
+  ],
+  "pgpTitle": "Newsroom PGP Fingerprint",
+  "pgpKey": "4F9C 28A1 E70B 66D2 91AA  04C3 B819 77F0 5D2E 8814",
+  "faqs": [
+    {
+      "q": "Can I submit a tip anonymously?",
+      "a": "Yes. Leave the name and email fields blank if you only wish to alert our desk, or provide a throwaway contact address if you want us to follow up."
+    },
+    {
+      "q": "How do I share large video or audio files with the newsroom?",
+      "a": "Mention in your message that you have multimedia files and our producer will send a one-time encrypted upload link."
+    },
+    {
+      "q": "How do I republish or share a story from The Con?",
+      "a": "Every story includes instant share buttons for social platforms and direct links. For full syndication, email our editorial desk."
+    }
+  ]
+}
