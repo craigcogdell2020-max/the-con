@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>THE CON — Live Newsroom Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Newsreader:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090d;
+      --panel: #0e121a;
+      --card: #131924;
+      --border: rgba(255,255,255,0.09);
+      --border-strong: rgba(255,255,255,0.16);
+      --text: #f3f5f8;
+      --soft: #a9b4c6;
+      --muted: #707d91;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --crimson: #ef4444;
+      --emerald: #10b981;
+      --font-sans: "Inter", system-ui, sans-serif;
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); min-height: 100vh; display: flex; flex-direction: column; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
+
+    .topbar {
+      height: 62px; background: #0a0d13; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 22px; gap: 16px;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 6px; background: var(--amber); color: #07090d; font-family: var(--font-serif); font-weight: 800; display: grid; place-items: center; font-size: 1.15rem; }
+    .brand-title { font-family: var(--font-serif); font-weight: 800; letter-spacing: 0.04em; font-size: 1.15rem; }
+    .mode-badge { font-family: var(--font-mono); font-size: 0.7rem; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(16,185,129,0.4); background: rgba(16,185,129,0.12); color: #6ee7b7; }
+    .mode-badge.static { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); color: var(--amber-bright); }
+
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border-strong); background: rgba(255,255,255,0.05); color: var(--text); font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 150ms ease; }
+    .btn:hover { border-color: var(--amber); color: var(--amber-bright); }
+    .btn-primary { background: var(--amber); border-color: var(--amber); color: #07090d; }
+    .btn-primary:hover { background: var(--amber-bright); color: #07090d; }
+    .btn-danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    .btn-danger:hover { background: var(--crimson); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; }
+
+    .workspace { display: grid; grid-template-columns: 290px 1fr; flex: 1; min-height: calc(100vh - 62px); }
+    .sidebar { background: var(--panel); border-right: 1px solid var(--border); padding: 18px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+    .side-group h3 { margin: 0 0 8px 8px; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .side-btn {
+      width: 100%; text-align: left; background: transparent; border: 1px solid transparent; color: var(--soft);
+      padding: 9px 11px; border-radius: 7px; cursor: pointer; font-size: 0.88rem; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 3px;
+    }
+    .side-btn:hover { background: rgba(255,255,255,0.04); color: #fff; }
+    .side-btn.active { background: rgba(245,158,11,0.14); border-color: rgba(245,158,11,0.4); color: var(--amber-bright); font-weight: 600; }
+    .side-story-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .side-tag { font-family: var(--font-mono); font-size: 0.65rem; color: var(--muted); flex-shrink: 0; }
+
+    .editor-pane { padding: 28px 34px 64px; max-width: 1020px; width: 100%; }
+    .editor-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+    .editor-head h1 { margin: 0; font-family: var(--font-serif); font-size: 1.9rem; }
+    .editor-head p { margin: 4px 0 0; color: var(--soft); font-size: 0.9rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 18px; }
+    .card h2 { margin: 0 0 14px; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--soft); }
+    .field input[type="text"], .field input[type="date"], .field input[type="url"], .field select, .field textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--border-strong); color: var(--text);
+      padding: 10px 12px; border-radius: 7px; font-size: 0.92rem; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--amber); }
+    .field textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+    .field textarea.body-editor { min-height: 300px; font-family: var(--font-mono); font-size: 0.86rem; }
+
+    .upload-row { display: flex; gap: 8px; align-items: center; }
+    .upload-row input[type="text"] { flex: 1; }
+    .check-row { display: flex; gap: 22px; flex-wrap: wrap; margin: 8px 0 14px; }
+    .check-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer; }
+
+    .md-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .media-preview { margin-top: 10px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #05070a; }
+    .media-preview img { max-height: 220px; width: 100%; object-fit: cover; display: block; }
+    .media-preview audio, .media-preview video { width: 100%; display: block; }
+
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+    .media-tile { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .media-tile-preview { aspect-ratio: 16/10; background: #04060a; display: grid; place-items: center; overflow: hidden; }
+    .media-tile-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .media-tile-info { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .media-tile-name { font-family: var(--font-mono); font-size: 0.72rem; word-break: break-all; color: var(--soft); }
+
+    .notice-banner { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.4); border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; font-size: 0.88rem; color: #fde68a; }
+    .toast { position: fixed; right: 24px; bottom: 24px; background: #111827; border: 1px solid var(--amber); color: #fff; padding: 12px 18px; border-radius: 999px; font-size: 0.86rem; opacity: 0; pointer-events: none; transition: 200ms ease; z-index: 200; }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .editor-pane { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">C</span>
+      <span class="brand-title">THE CON // STUDIO</span>
+      <span id="studio-mode-badge" class="mode-badge">Checking mode...</span>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-sm" href="/" target="_blank">View Live Site ↗</a>
+      <a class="btn btn-sm" href="/admin/">Netlify /admin CMS</a>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-new-story">+ New Story</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="side-group">
+        <h3>5 Website Pages</h3>
+        <button class="side-btn" data-view="pages/home"><span>1. Home Page</span><span class="side-tag">/</span></button>
+        <button class="side-btn" data-view="pages/stories"><span>2. Stories Archive</span><span class="side-tag">/stories</span></button>
+        <button class="side-btn" data-view="pages/media"><span>3. Watch & Listen</span><span class="side-tag">/watch-listen</span></button>
+        <button class="side-btn" data-view="pages/about"><span>4. About Newsroom</span><span class="side-tag">/about</span></button>
+        <button class="side-btn" data-view="pages/contact"><span>5. Contact / Tips</span><span class="side-tag">/contact</span></button>
+      </div>
+
+      <div class="side-group">
+        <h3>Global & Media</h3>
+        <button class="side-btn" data-view="site"><span>Site & Breaking Ticker</span><span class="side-tag">global</span></button>
+        <button class="side-btn" data-view="uploads"><span>Media Library</span><span class="side-tag" id="uploads-count">0</span></button>
+      </div>
+
+      <div class="side-group">
+        <h3>Stories (<span id="stories-count">0</span>)</h3>
+        <div id="stories-sidebar-list"></div>
+      </div>
+    </aside>
+
+    <main class="editor-pane" id="editor-pane">
+      <p style="color:var(--muted)">Loading newsroom content...</p>
+    </main>
+  </div>
+
+  <input type="file" id="hidden-file-input" style="display:none" />
+  <div id="studio-toast" class="toast"></div>
+
+  <script src="/assets/js/studio.js"></script>
+</body>
+</html>
