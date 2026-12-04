@@ -1,6 +1,6 @@
 {
-  "slug": "synthetic-witness",
-  "title": "The Synthetic Witness: Inside the Underground Market Selling Fake Video Evidence",
+  "title": "The Synthetic Mind",
+  "slug": "synthetic-Mind Control the Com",
   "dek": "A six-month forensic investigation traces hyper-realistic AI-manipulated clips making their way into local defamation campaigns and civil disputes.",
   "category": "Media Forensics",
   "author": "Sora Lindqvist",
@@ -11,7 +11,6 @@
   "breaking": true,
   "coverImage": "/uploads/story-synthetic-witness.svg",
   "coverCaption": "Frame-level optical flow and acoustic spectral analysis used to detect synthetic video splices.",
-  "mediaType": "multimedia",
   "videoTitle": "Forensic Breakdown: Spotting AI-Altered Footage Frame by Frame",
   "videoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
   "videoFile": "",
@@ -20,6 +19,12 @@
   "audioFile": "/uploads/audio-shadow-ledger-briefing.wav",
   "audioUrl": "",
   "audioDuration": "00:14",
-  "tags": ["Deepfakes", "Forensics", "Disinformation", "Multimedia"],
-  "body": "The 22-second clip looked grainy, shaky, and utterly believable—exactly like security footage filmed on a cheap phone from across a parking lot. Within six hours it had been viewed four million times and forced a local school board official to resign.\n\nThere was just one problem: the conversation never happened.\n\n## The Rise of \"Cheapfake-Plus\" Services\n\nWhile public attention focuses on glossy Hollywood deepfakes, **The Con** infiltrated encrypted freelance channels offering low-resolution synthetic \"leaked clips\" tailored specifically to hide AI artifacts behind deliberate compression blur.\n\n> \"High definition gives fakes away. Deliberate 480p phone shake makes people trust their eyes.\"\n\n## How Our Forensics Desk Exposed the Forgery\n\n- **Acoustic Phase Mismatch:** Background street noise repeated cleanly on a 1.8-second neural loop.\n- **Shadow Geometry Errors:** Reflections in parked car windows pointed 35 degrees away from the streetlight visible overhead.\n- **Metadata Stripping:** Every file passed through a custom re-encoding pipeline designed to mimic a real smartphone export.\n\nExplore both the video breakdown and audio briefing above, and check our open verification checklist for spotting synthetic media before sharing."
+  "tags": [
+    "Deepfakes",
+    "Forensics",
+    "Disinformation",
+    "Multimedia"
+  ],
+  "body": "The 22-second clip looked grainy, shaky, and utterly believable—exactly like security footage filmed on a cheap phone from across a parking lot. Within six hours it had been viewed four million times and forced a local school board official to resign.\n\nThere was just one problem: the conversation never happened.\n\n## The Rise of \"Cheapfake-Plus\" Services\n\nWhile public attention focuses on glossy Hollywood deepfakes, **The Con** infiltrated encrypted freelance channels offering low-resolution synthetic \"leaked clips\" tailored specifically to hide AI artifacts behind deliberate compression blur.\n\n> \"High definition gives fakes away. Deliberate 480p phone shake makes people trust their eyes.\"\n\n## How Our Forensics Desk Exposed the Forgery\n\n- **Acoustic Phase Mismatch:** Background street noise repeated cleanly on a 1.8-second neural loop.\n- **Shadow Geometry Errors:** Reflections in parked car windows pointed 35 degrees away from the streetlight visible overhead.\n- **Metadata Stripping:** Every file passed through a custom re-encoding pipeline designed to mimic a real smartphone export.\n\nExplore both the video breakdown and audio briefing above, and check our open verification checklist for spotting synthetic media before sharing.",
+  "mediaType": "multimedia"
 }
