@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#07080c"/>
+      <stop offset="55%" stop-color="#121722"/>
+      <stop offset="100%" stop-color="#06070a"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="45%" r="70%">
+      <stop offset="50%" stop-color="rgba(0,0,0,0)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.78)"/>
+    </radialGradient>
+    
+  <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
+    <feComponentTransfer in="mono" result="soft">
+      <feFuncA type="linear" slope="0.075"/>
+    </feComponentTransfer>
+    <feBlend in="SourceGraphic" in2="soft" mode="overlay"/>
+  </filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="18" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="45"/>
+  </filter>
+
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <g filter="url(#grain)">
+    
+  <circle cx="640" cy="540" r="340" fill="#f59e0b" opacity="0.2" filter="url(#softGlow)"/>
+  <rect x="0" y="0" width="1280" height="65" fill="#090c12" stroke="#242e40"/>
+  
+      <rect x="110" y="60" width="84" height="540" fill="#0e121a" stroke="#242e40" stroke-width="1.5"/>
+      <rect x="122" y="70" width="12" height="520" fill="#182130" opacity="0.65"/>
+      <rect x="146" y="70" width="12" height="520" fill="#182130" opacity="0.45"/>
+      <rect x="170" y="70" width="12" height="520" fill="#182130" opacity="0.3"/>
+      <polygon points="100,600 204,600 184,330 120,330" fill="#f59e0b" opacity="0.08"/>
+    
+      <rect x="255" y="60" width="84" height="540" fill="#0e121a" stroke="#242e40" stroke-width="1.5"/>
+      <rect x="267" y="70" width="12" height="520" fill="#182130" opacity="0.65"/>
+      <rect x="291" y="70" width="12" height="520" fill="#182130" opacity="0.45"/>
+      <rect x="315" y="70" width="12" height="520" fill="#182130" opacity="0.3"/>
+      <polygon points="245,600 349,600 329,330 265,330" fill="#f59e0b" opacity="0.08"/>
+    
+      <rect x="400" y="60" width="84" height="540" fill="#0e121a" stroke="#242e40" stroke-width="1.5"/>
+      <rect x="412" y="70" width="12" height="520" fill="#182130" opacity="0.65"/>
+      <rect x="436" y="70" width="12" height="520" fill="#182130" opacity="0.45"/>
+      <rect x="460" y="70" width="12" height="520" fill="#182130" opacity="0.3"/>
+      <polygon points="390,600 494,600 474,330 410,330" fill="#f59e0b" opacity="0.08"/>
+    
+      <rect x="545" y="60" width="84" height="540" fill="#0e121a" stroke="#242e40" stroke-width="1.5"/>
+      <rect x="557" y="70" width="12" height="520" fill="#182130" opacity="0.65"/>
+      <rect x="581" y="70" width="12" height="520" fill="#182130" opacity="0.45"/>
+      <rect x="605" y="70" width="12" height="520" fill="#182130" opacity="0.3"/>
+      <polygon points="535,600 639,600 619,330 555,330" fill="#f59e0b" opacity="0.08"/>
+    
+      <rect x="690" y="60" width="84" height="540" fill="#0e121a" stroke="#242e40" stroke-width="1.5"/>
+      <rect x="702" y="70" width="12" height="520" fill="#182130" opacity="0.65"/>
+      <rect x="726" y="70" width="12" height="520" fill="#182130" opacity="0.45"/>
+      <rect x="750" y="70" width="12" height="520" fill="#182130" opacity="0.3"/>
+      <polygon points="680,600 784,600 764,330 700,330" fill="#f59e0b" opacity="0.08"/>
+    
+      <rect x="835" y="60" width="84" height="540" fill="#0e121a" stroke="#242e40" stroke-width="1.5"/>
+      <rect x="847" y="70" width="12" height="520" fill="#182130" opacity="0.65"/>
+      <rect x="871" y="70" width="12" height="520" fill="#182130" opacity="0.45"/>
+      <rect x="895" y="70" width="12" height="520" fill="#182130" opacity="0.3"/>
+      <polygon points="825,600 929,600 909,330 845,330" fill="#f59e0b" opacity="0.08"/>
+    
+      <rect x="980" y="60" width="84" height="540" fill="#0e121a" stroke="#242e40" stroke-width="1.5"/>
+      <rect x="992" y="70" width="12" height="520" fill="#182130" opacity="0.65"/>
+      <rect x="1016" y="70" width="12" height="520" fill="#182130" opacity="0.45"/>
+      <rect x="1040" y="70" width="12" height="520" fill="#182130" opacity="0.3"/>
+      <polygon points="970,600 1074,600 1054,330 990,330" fill="#f59e0b" opacity="0.08"/>
+    
+      <rect x="1125" y="60" width="84" height="540" fill="#0e121a" stroke="#242e40" stroke-width="1.5"/>
+      <rect x="1137" y="70" width="12" height="520" fill="#182130" opacity="0.65"/>
+      <rect x="1161" y="70" width="12" height="520" fill="#182130" opacity="0.45"/>
+      <rect x="1185" y="70" width="12" height="520" fill="#182130" opacity="0.3"/>
+      <polygon points="1115,600 1219,600 1199,330 1135,330" fill="#f59e0b" opacity="0.08"/>
+    
+  <rect x="0" y="600" width="1280" height="22" fill="#090c12" stroke="#1e2838" stroke-width="1"/><rect x="0" y="624" width="1280" height="22" fill="#090c12" stroke="#1e2838" stroke-width="1"/><rect x="0" y="648" width="1280" height="22" fill="#090c12" stroke="#1e2838" stroke-width="1"/><rect x="0" y="672" width="1280" height="22" fill="#090c12" stroke="#1e2838" stroke-width="1"/><rect x="0" y="696" width="1280" height="22" fill="#090c12" stroke="#1e2838" stroke-width="1"/>
+  
+  <g transform="translate(615, 465)">
+    <circle cx="24" cy="18" r="14" fill="#030406"/>
+    <path d="M6,38 L42,38 L48,118 L34,118 L30,175 L18,175 L14,118 L0,118 Z" fill="#030406"/>
+    <rect x="44" y="102" width="32" height="22" rx="2" fill="#030406" stroke="#f59e0b" stroke-opacity="0.5"/>
+  </g>
+
+
+  </g>
+  <rect width="1280" height="720" fill="url(#vignette)"/>
+</svg>

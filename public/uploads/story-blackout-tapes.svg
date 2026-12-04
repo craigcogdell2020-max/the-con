@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080706"/>
+      <stop offset="55%" stop-color="#16120c"/>
+      <stop offset="100%" stop-color="#050506"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="50%" cy="45%" r="70%">
+      <stop offset="50%" stop-color="rgba(0,0,0,0)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.78)"/>
+    </radialGradient>
+    
+  <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="noise"/>
+    <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
+    <feComponentTransfer in="mono" result="soft">
+      <feFuncA type="linear" slope="0.075"/>
+    </feComponentTransfer>
+    <feBlend in="SourceGraphic" in2="soft" mode="overlay"/>
+  </filter>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="18" result="blur"/>
+    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="45"/>
+  </filter>
+
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <g filter="url(#grain)">
+    
+  <circle cx="640" cy="280" r="320" fill="#f59e0b" opacity="0.12" filter="url(#softGlow)"/>
+  
+  <circle cx="430" cy="260" r="148" fill="#0d1117" stroke="#2c3648" stroke-width="4"/>
+  <circle cx="430" cy="260" r="116" fill="none" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="16" stroke-dasharray="140 50"/>
+  <circle cx="430" cy="260" r="34" fill="#171d29" stroke="#f59e0b" stroke-width="2.5"/>
+  <circle cx="850" cy="260" r="148" fill="#0d1117" stroke="#2c3648" stroke-width="4"/>
+  <circle cx="850" cy="260" r="102" fill="none" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="22" stroke-dasharray="110 40"/>
+  <circle cx="850" cy="260" r="34" fill="#171d29" stroke="#f59e0b" stroke-width="2.5"/>
+  <line x1="430" y1="408" x2="850" y2="408" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="570" y="340" width="140" height="46" rx="4" fill="#090c11" stroke="#f59e0b" stroke-opacity="0.45"/>
+  <circle cx="604" cy="363" r="6" fill="#ef4444" filter="url(#glow)"/>
+  <rect x="626" y="357" width="62" height="12" rx="2" fill="#f59e0b" opacity="0.7"/>
+
+  <line x1="80" y1="520" x2="1200" y2="520" stroke="#273244" stroke-width="1"/>
+  <polyline points="80,520.0 86,519.7 92,519.3 98,518.9 104,518.7 110,518.4 116,517.6 122,516.3 128,515.0 134,514.8 140,516.3 146,519.6 152,523.5 158,526.3 164,526.9 170,525.2 176,522.7 182,521.3 188,522.3 194,525.1 200,527.2 206,526.1 212,520.1 218,510.5 224,500.6 230,494.5 236,494.6 242,500.2 248,507.8 254,513.2 260,514.0 266,511.4 272,509.7 278,513.9 284,526.4 290,544.8 296,563.3 302,575.1 308,576.4 314,568.4 320,556.9 326,548.6 332,547.3 338,551.4 344,554.6 350,549.7 356,533.2 362,508.1 368,482.6 374,466.2 380,464.1 386,474.8 392,490.5 398,501.7 404,503.0 410,496.2 416,489.3 422,491.5 428,507.5 434,534.1 440,561.2 446,577.1 452,575.0 458,556.8 464,532.0 470,512.5 476,505.3 482,509.0 488,514.7 494,511.3 500,493.0 506,463.0 512,432.6 518,415.3 524,419.3 530,442.6 536,474.7 542,501.9 548,515.5 554,516.3 560,513.9 566,520.4 572,542.7 578,577.9 584,614.0 590,636.6 596,636.6 602,615.3 608,583.9 614,556.9 620,544.2 626,545.5 632,551.4 638,549.2 644,531.1 650,499.3 656,465.3 662,444.0 668,444.7 674,466.5 680,498.5 686,526.0 692,538.6 698,535.7 704,526.3 710,523.0 716,534.0 722,557.9 728,584.2 734,599.0 740,593.0 746,566.7 752,530.4 758,498.1 764,480.2 770,477.9 776,483.4 782,485.0 788,474.8 794,453.4 800,429.7 806,416.1 812,421.4 818,445.3 824,479.0 830,509.8 836,528.3 842,532.8 848,529.7 854,529.1 860,538.2 866,557.2 872,578.6 878,592.3 884,590.8 890,574.0 896,548.9 902,525.9 908,513.0 914,511.9 920,517.6 926,522.0 932,518.9 938,507.9 944,494.3 950,485.9 956,488.3 962,501.8 968,521.1 974,538.5 980,547.9 986,548.1 992,542.6 998,537.2 1004,536.5 1010,541.1 1016,547.6 1022,550.8 1028,547.2 1034,536.5 1040,522.4 1046,509.8 1052,502.4 1058,501.1 1064,503.7 1070,506.6 1076,507.0 1082,504.8 1088,501.6 1094,500.2 1100,502.3 1106,507.6 1112,514.3 1118,520.1 1124,523.2 1130,523.7 1136,522.7 1142,521.5 1148,521.3 1154,521.8 1160,522.5 1166,522.6 1172,522.0 1178,521.0 1184,520.2 1190,519.8 1196,519.9" fill="none" stroke="#f59e0b" stroke-width="3" filter="url(#glow)"/>
+
+  </g>
+  <rect width="1280" height="720" fill="url(#vignette)"/>
+</svg>
